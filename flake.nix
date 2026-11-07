@@ -53,6 +53,11 @@
     };
 
     affinity-nix.url = "github:mrshmllow/affinity-nix";
+
+    sable = {
+      url = "git+https://git.sable.moe/SableClient/sable-next";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
