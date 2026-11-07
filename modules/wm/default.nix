@@ -97,10 +97,7 @@ in
             edge_scroller_pointer_focus = 0;
             scroller_default_proportion = 0.67;
 
-            autostart_sh = ''
-              merremia &
-              merremia-wallpaper &
-            '';
+            exec_once = "merremia";
 
             binds = [
               "SUPER,z,killclient"
@@ -182,7 +179,7 @@ in
               "SUPER,btn_right,moveresize,curresize"
             ];
 
-            keymode =
+            key_mode =
               lib.mapAttrs (n: v: v // { bindr = (v.bindr or [ ]) ++ [ "Super,Super_L,setkeymode,default" ]; })
                 {
                   window = {
@@ -209,9 +206,9 @@ in
 
             axisbind = [
               "SUPER,UP,focusdir,up"
-              "SUPER,UP,focusdir,left"
+              "SUPER,LEFT,focusdir,left"
               "SUPER,DOWN,focusdir,down"
-              "SUPER,DOWN,focusdir,right"
+              "SUPER,RIGHT,focusdir,right"
             ];
           }
           // (lib.optionalAttrs (config.stylix.enable) (
@@ -220,11 +217,11 @@ in
               hexToMango = hex: transparency: "0x${hex}${transparency}";
             in
             {
-              rootcolor = hexToMango base00 "ff";
-              bordercolor = hexToMango base02 "ff";
-              dropcolor = hexToMango base02 "55";
-              splitcolor = hexToMango base03 "ff";
-              focuscolor = hexToMango base01 "ff";
+              root_color = hexToMango base00 "ff";
+              border_color = hexToMango base02 "ff";
+              drop_color = hexToMango base02 "55";
+              split_color = hexToMango base03 "ff";
+              focus_color = hexToMango base01 "ff";
             }
           ));
       };
