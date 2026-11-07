@@ -9,6 +9,12 @@
     # Hardware Configuration for this spcific device
     ./hardware-configuration.nix
   ];
+  networking.firewall = {
+    enable = true;
+    allowedTCPPorts = [
+      42275
+    ];
+  };
 
   qt.enable = true;
   modules = {
@@ -108,6 +114,9 @@
             "HDMI-A-1" = {
               widgets = {
                 left = [ "workspaces" ];
+                middle = [
+                  "clock"
+                ];
               };
             };
           };
@@ -138,9 +147,9 @@
       enable = true;
 
       settings = {
-        monitorrule = [
-          "name:HDMI-A-1,width:1920,height:1080,x:0,y:0"
-          "name:DP-2,width:1920,height:1080,refresh:144.0,x:1920,y:0"
+        monitor_rule = [
+          "name:HDMI-A-1,width:1920,height:1080,refresh:60.0,x:0,y:0"
+          "name:DP-3,width:1920,height:1080,refresh:144.0,x:1920,y:0"
         ];
       };
     };
