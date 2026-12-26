@@ -22,14 +22,33 @@ in
           MANGOHUD = true;
         };
       };
+      remotePlay.openFirewall = true;
       localNetworkGameTransfers.openFirewall = true;
     };
 
     programs.gamescope.enable = true;
 
+    # Steam Frame related
+    boot.kernelPackages = pkgs.linuxPackages_latest;
+    boot.extraModprobeConfig = ''
+      options cfg80211 ieee80211_regdom=CH
+    '';
+    boot.kernelPatches = [
+      {
+        name = "amdgpu-ignore-ctx-privileges";
+        patch = pkgs.fetchpatch {
+          name = "cap_sys_nice_begone.patch";
+          url = "https://github.com/Frogging-Family/community-patches/raw/master/linux61-tkg/cap_sys_nice_begone.mypatch";
+          hash = "sha256-Y3a0+x2xvHsfLax/uwycdJf3xLxvVfkfDVqjkxNaYEo=";
+        };
+      }
+    ];
+    environment.systemPackages = (with pkgs; [ usbutils ]) ++ (with pkgs; [ iw ]); # for Steam Frame
+
     home-manager.users.${host.userName} = { ... }: {
       home.packages = with pkgs; [
         heroic
+        lutris
         prismlauncher
         setToChLayout
         setTonotedLayout

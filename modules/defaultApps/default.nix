@@ -4,6 +4,7 @@
   lib,
   pkgs,
   inputs,
+  pkgs-nightly,
   ...
 }:
 let
@@ -79,14 +80,18 @@ in
           feishin
           # Movie player
           jellyfin-desktop
+          # Messengers
           signal-desktop
+          threema-desktop
           # Studying
           obsidian
           anki
+
         ]
         ++ [
           inputs.sable.packages.${pkgs.stdenv.system}.sable-desktop
-        ];
+        ]
+        ++ [ pkgs-nightly.fluffychat ];
       # automatically mount drives
       services.udiskie = {
         enable = true;

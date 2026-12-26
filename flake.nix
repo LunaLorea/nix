@@ -12,7 +12,7 @@
     };
 
     merremia = {
-      url = "git+https://codeberg.org/lunalore/Merremia?ref=main";
+      url = "git+https://git.lorea.dev/luna/merremia.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

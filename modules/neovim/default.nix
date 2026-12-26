@@ -133,8 +133,7 @@ in
                 command = "qmlformat";
                 includes = [ "*.qml" ];
                 options = [
-                  "--inplace"
-                  "--indent-width=${lib.toString config.programs.nvf.settings.vim.options.tabstop}"
+                  "indent-width=2"
                 ];
               };
             };
@@ -171,7 +170,6 @@ in
             yaml.enable = true;
             markdown.enable = true;
             qml.enable = true;
-
             enableTreesitter = true;
           };
 
