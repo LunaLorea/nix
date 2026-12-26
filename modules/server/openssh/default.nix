@@ -25,7 +25,10 @@ in
       settings = {
         PasswordAuthentication = false;
         PermitRootLogin = "no";
-        AllowUsers = [ "luna" ];
+        AllowUsers = [
+          "luna"
+          "git"
+        ];
       };
     };
   };

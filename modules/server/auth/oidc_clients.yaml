@@ -156,3 +156,33 @@ identity_providers:
         access_token_signed_response_alg: 'none'
         userinfo_signed_response_alg: 'none'
         token_endpoint_auth_method: 'client_secret_basic'
+      - client_id: {{ secret "/run/secrets/hosts/myriorama/beszel/oidc_client_id" | mindent 10 "|" | msquote }}
+        client_name: 'Beszel'
+        client_secret: {{ secret "/run/secrets/hosts/myriorama/beszel/oidc_client_secret_digest" | mindent 10 "|" | msquote }}
+        public: false
+        authorization_policy: 'two_factor'
+        require_pkce: true
+        pkce_challenge_method: 'S256'
+        redirect_uris:
+          - 'https://monitor.lorea.dev/api/oauth2-redirect'
+        scopes:
+          - 'openid'
+          - 'email'
+          - 'profile'
+        response_types:
+          - 'code'
+        grant_types:
+          - 'authorization_code'
+        access_token_signed_response_alg: 'none'
+        userinfo_signed_response_alg: 'none'
+        token_endpoint_auth_method: 'client_secret_basic'
+      - client_name: continuwuity
+        client_id: {{ secret "/run/secrets/hosts/myriorama/matrix/client_id" | mindent 10 "|" | msquote }}
+        # Use the client secret's DIGEST, not the client secret itself
+        client_secret: {{ secret "/run/secrets/hosts/myriorama/matrix/client_secret_digest" | mindent 10 "|" | msquote }}
+        redirect_uris: ["https://matrix.lorea.dev/_continuwuity/oidc/complete"]
+        scopes:
+          - 'openid'
+          - 'profile'
+        response_types: 
+          - 'code'

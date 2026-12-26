@@ -1,5 +1,4 @@
 {
-  pkgs,
   config,
   lib,
   ...
@@ -16,9 +15,12 @@ in
       forgejo = {
         enable = true;
         useWizard = false;
+        user = "git";
 
         database = {
           type = "postgres";
+          user = "git";
+          name = "git";
           createDatabase = true;
         };
 
@@ -46,11 +48,19 @@ in
 
             # SSH support
             DISABLE_SSH = false;
-            START_SSH_SERVER = true;
+            START_SSH_SERVER = false; # deactivate internal ssh server
             SSH_DOMAIN = "git.lorea.dev";
             BUILTIN_SSH_SERVER_USER = "git";
-            SSH_PORT = 23;
+            SSH_PORT = 22;
             SSH_EXPOSE_ANONYMOUS = false;
+          };
+
+          repository = {
+            MAX_CREATION_LIMIT = 0;
+          };
+
+          admin = {
+            DISABLE_REGULAR_ORG_CREATION = true;
           };
 
           ui = {
@@ -94,17 +104,16 @@ in
           # Profile Picture > Site Administration > Configuration >  Mailer Configuration
           mailer = {
             ENABLED = true;
-            SMTP_ADDR = "smtp.eu.mailgun.org";
+            SMTP_ADDR = "";
             SMTP_PORT = 465;
-            FROM = "git@mail.wuffli.art";
-            USER = "git@mail.wuffli.art";
+            FROM = "forgejo@lorea.dev";
+            USER = "luna.zehnder@kolabnow.ch";
             PASSWD_URI = "file:/run/secrets/hosts/myriorama/git/forgejo/smtp_pw";
 
           };
 
           federation = {
-            ENABLED = true;
-            MAX_SIZE = 16;
+            ENABLED = false;
           };
 
           # NOT actually oidc
@@ -142,42 +151,18 @@ in
       };
     };
 
-    systemd.services.forgejo = {
-      serviceConfig = {
-        # Allow binding to port below 1024, for ssh
-        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-
-        # Allow using git user
-        PrivateUsers = lib.mkForce false;
+    users.users = {
+      git = {
+        home = config.services.forgejo.stateDir;
+        useDefaultShell = true;
+        group = "git";
+        isSystemUser = true;
       };
-
-      # Prevent race conditions with sshd in case of misconfiguration
-      wants = [
-        "sshd.service"
-        "postgresql.service"
-        "kanidm.service"
-        "redis-forgejo.service"
-      ];
-      after = [
-        "sshd.service"
-        "postgresql.service"
-        "kanidm.service"
-        "redis-forgejo.service"
-      ];
-    };
-
-    users.users.git = {
-      isSystemUser = true;
-      group = config.users.groups.git.name;
-      extraGroups = [ "forgejo" ];
-      createHome = false;
     };
 
     users.groups.git = { };
 
     networking.firewall.allowedTCPPorts = [
-      23
       8300
     ];
 
@@ -187,8 +172,8 @@ in
     ];
 
     sops.secrets = {
-      "hosts/myriorama/git/forgejo/smtp_pw".owner = "forgejo";
-      "hosts/myriorama/git/forgejo/admin_pw".owner = "forgejo";
+      "hosts/myriorama/git/forgejo/smtp_pw".owner = "git";
+      "hosts/myriorama/git/forgejo/admin_pw".owner = "git";
       "hosts/myriorama/git/forgejo/oidc_client_secret/authelia".owner = "authelia-wuffli";
       "hosts/myriorama/git/forgejo/oidc_client_id".owner = "authelia-wuffli";
     };

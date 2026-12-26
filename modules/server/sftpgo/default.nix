@@ -52,7 +52,7 @@ in
 
               # Write the user to stdout to create the user.
               # https://github.com/drakkan/sftpgo/blob/2.6.x/openapi/openapi.yaml#L5847
-              ${lib.getExe pkgs.coreutils} --coreutils-prog=cat <<EOF
+              ${pkgs.coreutils} --coreutils-prog=cat <<EOF
               {
                   "status": 1,
                   "username": "$USERNAME",
@@ -68,6 +68,7 @@ in
       };
       nginx = {
         enable = true;
+        logError = "/var/log/nginx/debug.log debug";
 
         # Use recommended settings
         recommendedGzipSettings = true;
@@ -76,15 +77,15 @@ in
         recommendedTlsSettings = true;
 
         # other Nginx options
-        virtualHosts."sftpgo.wuffli.art" = {
+        virtualHosts."sftpgo.lorea.dev" = {
           enableACME = true;
           forceSSL = true;
           locations."/" = {
-            proxyPass = "http://[::1]:9080$request_uri";
+            proxyPass = "http://127.0.0.1:8090$request_uri";
             proxyWebsockets = true; # needed if you need to use WebSocket
             extraConfig =
               "proxy_headers_hash_max_size 2048;"
-              + "proxy_headers_hash_bucket_size 128;"
+              + "proxy_headers_hash_bucket_size 512;"
               + "proxy_set_header Host $host;"
               + "proxy_set_header X-Real-IP $remote_addr;"
               + "proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;"
@@ -92,6 +93,13 @@ in
           };
         };
       };
+
+    };
+    systemd.services.sftpgo = {
+      after = [
+        "network.target"
+        "authelia-wuffli.service"
+      ];
     };
     sops.secrets = {
       "hosts/myriorama/sftpgo/oidc_client_secret/authelia".owner = "authelia-wuffli";

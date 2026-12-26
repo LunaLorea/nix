@@ -20,6 +20,10 @@
       immich.enable = true;
       mastodon.enable = true;
       matrix.enable = true;
+      monitoring = {
+        hub.enable = true;
+        agent.enable = true;
+      };
       openssh.enable = true;
       searxng.enable = true;
       sftpgo.enable = true;
@@ -30,6 +34,7 @@
         renovate.enable = true;
         runner.enable = true;
       };
+      koito.enable = true;
     };
   };
 
@@ -63,6 +68,40 @@
     };
     couchdb = {
       enable = true;
+    };
+    samba = {
+      enable = true;
+      openFirewall = true;
+      settings = {
+        global = {
+          "workgroup" = "WORKGROUP";
+          "server string" = "myriorama";
+          "netbios name" = "myriorama";
+          "security" = "user";
+          #"use sendfile" = "yes";
+          #"max protocol" = "smb2";
+          # note: localhost is the ipv6 localhost ::1
+          "hosts allow" = "192.168.178. 127.0.0.1 localhost";
+          "hosts deny" = "0.0.0.0/0";
+          "guest account" = "nobody";
+          "map to guest" = "bad user";
+        };
+        "public" = {
+          "path" = "/mnt/pool/media/music";
+          "browseable" = "yes";
+          "read only" = "yes";
+          "guest ok" = "yes";
+          "guest account" = "ftp";
+          "create mask" = "0644";
+          "directory mask" = "0755";
+          "force user" = "luna";
+          "force group" = "media";
+        };
+      };
+    };
+    samba-wsdd = {
+      enable = true;
+      openFirewall = true;
     };
   };
 

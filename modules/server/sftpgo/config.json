@@ -51,7 +51,12 @@
         "period": 1000,
         "burst": 1,
         "type": 2,
-        "protocols": ["SSH", "FTP", "DAV", "HTTP"],
+        "protocols": [
+          "SSH",
+          "FTP",
+          "DAV",
+          "HTTP"
+        ],
         "generate_defender_events": false,
         "entries_soft_limit": 100,
         "entries_hard_limit": 150
@@ -273,7 +278,7 @@
         "tls_cipher_suites": [],
         "tls_protocols": [],
         "proxy_allowed": [],
-        "client_ip_proxy_header": "",
+        "client_ip_proxy_header": "X-Forwarded-For",
         "client_ip_header_depth": 0,
         "hide_login_url": 0,
         "render_openapi": true,
@@ -281,8 +286,13 @@
           "client_id": "J.V-cCqSeDI88adg2GWMXSXTa20iMrimLf8OxQtNaTiG1Lqa3ckBY2szV~gJVWhgkvfUoH2d",
           "client_secret_file": "/run/secrets/hosts/myriorama/sftpgo/oidc_client_secret/sftpgo",
           "config_url": "https://auth.wuffli.art",
-          "redirect_base_url": "https://sftpgo.wuffli.art",
-          "scopes": ["openid", "profile", "email", "sftpgo"],
+          "redirect_base_url": "https://sftpgo.lorea.dev",
+          "scopes": [
+            "openid",
+            "profile",
+            "email",
+            "sftpgo"
+          ],
           "username_field": "preferred_username",
           "role_field": "sftpgo_role",
           "implicit_roles": false,
