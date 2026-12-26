@@ -3,7 +3,6 @@
     ./arr
     ./attic
     ./auth
-    ./cloud
     ./cloudflared
     ./git
     ./immich

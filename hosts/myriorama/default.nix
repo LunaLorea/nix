@@ -34,7 +34,7 @@
         renovate.enable = true;
         runner.enable = true;
       };
-      koito.enable = true;
+      koito.enable = false;
     };
   };
 

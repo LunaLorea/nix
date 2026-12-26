@@ -36,7 +36,7 @@ in
         host = "192.168.178.26";
         mediaLocation = "/mnt/pool/media/photos";
         environment = {
-          IMMICH_CONFIG_FILE = config.sops.templates.immich-config.path;
+          IMMICH_CONFIG_FILE = lib.mkForce config.sops.templates.immich-config.path;
         };
       };
     };
