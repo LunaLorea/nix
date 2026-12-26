@@ -49,7 +49,7 @@ in
         };
       };
     };
-    sops.secrets = {
+    sops.secrets = lib.mkIf config.modules.server.auth.enable {
       "hosts/myriorama/beszel/oidc_client_id".owner = "authelia-wuffli";
       "hosts/myriorama/beszel/oidc_client_secret_digest".owner = "authelia-wuffli";
       "hosts/myriorama/beszel/env".owner = "authelia-wuffli";
