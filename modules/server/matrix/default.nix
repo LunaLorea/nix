@@ -183,10 +183,6 @@ in
       "hosts/myriorama/matrix/client_secret_digest".owner = "authelia-wuffli";
       "hosts/myriorama/matrix/client_secret".owner = "continuwuity";
     };
-    security.acme = {
-      acceptTerms = true;
-      defaults.email = "admin@lunalorea.ch";
-    };
     networking.firewall = {
       enable = true;
       allowedTCPPorts = [

@@ -8,7 +8,7 @@ in
     agent.enable = lib.mkEnableOption "enable monitoring agent";
   };
 
-  config = {
+  config = lib.mkIf (cfg.hub.enable || cfg.agent.enable) {
     networking.firewall = {
       allowedTCPPorts = [ 8091 ];
     };
