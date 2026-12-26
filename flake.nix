@@ -132,6 +132,12 @@
           userName = "luna";
           system = "x86_64-linux";
         };
+
+        vorago = mkHost {
+          hostName = "vorago";
+          userName = "luna";
+          system = "x86_64-linux";
+        };
       };
     };
 }
